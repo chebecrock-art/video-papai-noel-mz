@@ -302,7 +302,7 @@
       body: `
         <p>Respeitamos a privacidade da sua família. As informações fornecidas no quiz (nome, idade, remetente, motivo de orgulho e combinado) são utilizadas exclusivamente para produzir o vídeo personalizado encomendado.</p>
         <p>O seu número de WhatsApp é usado apenas para confirmar o comprovativo de pagamento (M-Pesa ou e-Mola) e entregar os ficheiros finais do vídeo.</p>
-        <p>Não partilhamos os seus dados pessoais com terceiros para fins comerciais.</p>
+        <p>Não partilhamos os seus dados pessoais com terceiros para fins comerciais. Utilizamos o Pixel da Meta para medir visitas e o desempenho dos nossos anúncios (sem enviar nomes ou respostas pessoais do quiz).</p>
         <p>Para solicitar suporte ou remoção dos seus dados, fale connosco pelo WhatsApp <a href="https://wa.me/${WHATSAPP_NUMBER_INTL}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">${PAYMENT_NUMBER}</a>.</p>
       `,
     },
@@ -533,6 +533,18 @@
     onDone();
   }
 
+  // Meta Pixel helper (safe when ad blockers prevent fbq from loading)
+  let checkoutPixelSent = false;
+  function trackPixel(eventName, params) {
+    try {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", eventName, params || {});
+      }
+    } catch (_) {
+      // ignore pixel errors
+    }
+  }
+
   // View Switching
   function openQuiz() {
     landingView.classList.add("hidden");
@@ -544,6 +556,8 @@
     if (window.location.hash !== "#quiz") {
       history.pushState({ view: "quiz" }, "", "#quiz");
     }
+    checkoutPixelSent = false;
+    trackPixel("ViewContent", { content_name: "Quiz Video Pai Natal", currency: "MZN" });
     renderQuizStep();
   }
 
@@ -1030,6 +1044,15 @@
     const price = calculatePriceMT(audienceKey, isGroup ? a.qtd ?? 2 : undefined);
     const priceText = formatMT(price);
 
+    if (!checkoutPixelSent && !state.proofSent) {
+      checkoutPixelSent = true;
+      trackPixel("InitiateCheckout", {
+        value: price,
+        currency: "MZN",
+        content_name: "Video Personalizado Pai Natal",
+      });
+    }
+
     const farewellText =
       a.despedida === "longe"
         ? getFarewellLonge(senderInfo, isGroup, isAdult)
@@ -1226,6 +1249,11 @@
 
     sendBtn.addEventListener("click", () => {
       refreshWaHref();
+      trackPixel("Lead", {
+        value: price,
+        currency: "MZN",
+        content_name: `Comprovativo ${methodLabel}`,
+      });
       setTimeout(() => {
         state.proofSent = true;
         renderSummaryStep();
