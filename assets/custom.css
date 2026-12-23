@@ -1,0 +1,280 @@
+/* Supplemental styles for Mozambican adaptation (M-Pesa, e-Mola, WhatsApp, modals & animations) */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Smooth entrance animation for quiz steps */
+@keyframes quizFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-step-enter {
+  animation: quizFadeSlide 0.28s ease-out both;
+}
+
+/* Quiz background matching original radial gradient */
+.quiz-bg {
+  background: radial-gradient(circle at top, var(--cream), oklch(92% 0.03 90));
+}
+
+/* 3D pressed CTA shadow matching original */
+.btn-santa-3d {
+  box-shadow: 0 4px 0 0 oklch(40% 0.17 27);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-santa-3d:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-santa-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.btn-whatsapp-3d {
+  background-color: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 4px 0 0 #15803d;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-whatsapp-3d:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-whatsapp-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.quiz-option-btn {
+  box-shadow: 0 2px 0 0 var(--border);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.quiz-option-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--xmas);
+  box-shadow: 0 4px 0 0 var(--xmas);
+}
+
+.quiz-option-btn:hover .quiz-option-chevron {
+  background-color: var(--xmas);
+  color: var(--primary-foreground);
+}
+
+.quiz-option-btn:active {
+  transform: translateY(0);
+}
+
+.quiz-age-btn {
+  box-shadow: 0 2px 0 0 var(--border);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.quiz-age-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--xmas);
+  background-color: var(--xmas);
+  color: var(--primary-foreground);
+}
+
+/* M-Pesa / e-Mola selection cards */
+.pay-method-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border-radius: 1rem;
+  border: 2px solid var(--border);
+  background-color: var(--background);
+  padding: 0.85rem 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.pay-method-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pay-method-btn.is-mpesa-active {
+  border-color: #e60000;
+  background-color: rgba(230, 0, 0, 0.08);
+  color: #b91c1c;
+}
+
+.pay-method-btn.is-emola-active {
+  border-color: #f97316;
+  background-color: rgba(249, 115, 22, 0.1);
+  color: #c2410c;
+}
+
+.pay-badge-mpesa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background-color: #e60000;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  padding: 0.18rem 0.5rem;
+}
+
+.pay-badge-emola {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background-color: #f97316;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  padding: 0.18rem 0.5rem;
+}
+
+.pay-instructions-card {
+  border-radius: 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  background-color: var(--cream);
+  padding: 1rem;
+}
+
+.pay-instructions-card.is-mpesa {
+  border-color: rgba(230, 0, 0, 0.3);
+  background-color: rgba(230, 0, 0, 0.04);
+}
+
+.pay-instructions-card.is-emola {
+  border-color: rgba(249, 115, 22, 0.35);
+  background-color: rgba(249, 115, 22, 0.05);
+}
+
+.pay-number-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+  padding: 0.65rem 0.9rem;
+}
+
+.copy-pill-btn {
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background-color: var(--xmas);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  border: none;
+  transition: filter 0.15s ease;
+}
+
+.copy-pill-btn:hover {
+  filter: brightness(1.1);
+}
+
+.copy-pill-btn.is-copied {
+  background-color: #16a34a;
+}
+
+/* Modal overlay for Termos / Política */
+.legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.55);
+  padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+
+.legal-modal-card {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 1.25rem;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  padding: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Make sure details summary marker is hidden across browsers */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hero unmute overlay cursor */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Spinner keyframe fallback */
+@keyframes spin360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.quiz-spinner {
+  animation: spin360 1s linear infinite;
+}
+
+/* Vertical video crop for phone mockup matching original */
+.phone-video-frame {
+  aspect-ratio: 9 / 16;
+  width: 10rem;
+}
+
+@media (max-width: 639px) {
+  .phone-video-frame {
+    width: 10.5rem;
+  }
+}
+
+/* Quiz input focus */
+.quiz-input:focus {
+  border-color: var(--xmas);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--xmas) 15%, transparent);
+}
+
+/* WhatsApp inline link */
+.wa-inline-link {
+  color: var(--xmas);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wa-inline-link:hover {
+  color: #15803d;
+}

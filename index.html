@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/custom.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" />
+  <title>Vídeo personalizado do Papai Noel que chama pelo nome</title>
+  <meta property="og:title" content="Vídeo personalizado do Papai Noel que chama pelo nome" />
+  <meta property="og:description" content="Um vídeo mágico do Papai Noel que chama pelo nome. Receba no WhatsApp. Pagamento por M-Pesa ou e-Mola." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/papai_noel_poster.jpg" />
+  <meta name="description" content="Presenteie com um vídeo mágico do Papai Noel que chama pelo nome. Receba no WhatsApp. Pagamento via M-Pesa ou e-Mola." />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+</head>
+<body>
+  <!-- Landing Page (exact clone adapted for Mozambique) -->
+  <main id="landing-view" class="font-sans text-foreground">
+    <!-- Section 1: Hero -->
+    <section class="bg-linear-to-b from-xmas-dark to-xmas px-4 pb-14 pt-10 text-center text-primary-foreground">
+      <h1 class="mx-auto max-w-2xl text-3xl font-black leading-tight sm:text-4xl">
+        <span class="text-gold">Presenteie sua neta com um vídeo mágico do Papai Noel</span> que chama pelo nome
+      </h1>
+      <ul class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm font-semibold">
+        <li class="flex items-center gap-1.5"><span class="text-santa">●</span>Vídeo personalizado</li>
+        <li class="flex items-center gap-1.5"><span class="text-santa">●</span>Entrega pelo WhatsApp</li>
+        <li class="flex items-center gap-1.5"><span class="text-santa">●</span>Personalize em menos de 1 minuto</li>
+      </ul>
+
+      <div class="relative mx-auto mt-6 aspect-video w-full max-w-xl overflow-hidden rounded-2xl border-4 border-xmas-dark bg-xmas-dark shadow-2xl">
+        <video
+          id="hero-video"
+          src="assets/papai_noel_exemplo.mp4"
+          poster="assets/papai_noel_poster.jpg"
+          playsinline
+          loop
+          muted
+          autoplay
+          class="size-full object-cover"
+        ></video>
+        <button
+          id="hero-unmute-btn"
+          type="button"
+          class="absolute inset-0 m-auto flex h-fit w-48 flex-col items-center gap-1 rounded-2xl border-2 border-gold/70 bg-xmas/85 p-4 text-primary-foreground backdrop-blur-sm"
+        >
+          <span class="text-sm font-extrabold leading-tight">Veja como seu vídeo vai ficar</span>
+          <span class="text-3xl">🔊</span>
+          <span class="text-sm font-extrabold leading-tight text-gold">Toque para ouvir o exemplo</span>
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs opacity-80">Exemplo: vídeo da Alice, de 5 anos.</p>
+      <div class="mt-5 flex justify-center">
+        <a
+          href="#quiz"
+          data-start-quiz
+          class="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-santa px-6 py-4 text-base font-extrabold text-primary-foreground shadow-lg shadow-santa/30 transition-transform hover:scale-[1.02]"
+        >
+          Personalizar o vídeo agora <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="mt-3 text-xs opacity-80">Você escolhe o que o Papai Noel vai dizer.</p>
+    </section>
+
+    <!-- Section 2: Emotional hook -->
+    <section class="bg-cream px-4 py-14 text-center">
+      <h2 class="mx-auto max-w-md text-2xl font-black">Memórias inesquecíveis nascem de presentes que quebram o padrão.</h2>
+      <p class="mt-6 text-gold">✦</p>
+      <h3 class="text-xl font-black text-xmas">Eu sei…</h3>
+      <p class="mx-auto mt-2 max-w-sm">Você quer levar a magia do Natal e ver os olhos de quem você ama brilharem.</p>
+      <p class="mt-3 text-2xl font-black text-xmas">Estou certo?</p>
+      <p class="mx-auto mt-4 inline-block rounded-full bg-gold/40 px-4 py-2 text-sm font-bold">Se esse é o caso, este é o presente ideal.</p>
+    </section>
+
+    <!-- Section 3: Benefits -->
+    <section class="bg-xmas px-4 py-14 text-center text-primary-foreground">
+      <h2 class="text-2xl font-black text-gold">Com esse vídeo você vai:</h2>
+      <div class="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl border border-primary-foreground/15 bg-xmas-dark/60 p-5">
+          <div class="text-3xl">🎁</div>
+          <p class="mt-2 font-extrabold text-gold">Dar um presente que quebra o padrão</p>
+          <p class="mt-2 text-sm opacity-90">Um presente que ninguém espera: o Papai Noel falando direto com quem você ama.</p>
+        </div>
+        <div class="rounded-2xl border border-primary-foreground/15 bg-xmas-dark/60 p-5">
+          <div class="text-3xl">🎄</div>
+          <p class="mt-2 font-extrabold text-gold">Manter viva a magia do Natal</p>
+          <p class="mt-2 text-sm opacity-90">Ouvir o próprio nome na voz do Papai Noel faz a magia do Natal parecer de verdade.</p>
+        </div>
+        <div class="rounded-2xl border border-primary-foreground/15 bg-xmas-dark/60 p-5">
+          <div class="text-3xl">❤️</div>
+          <p class="mt-2 font-extrabold text-gold">Estar perto, mesmo de longe</p>
+          <p class="mt-2 text-sm opacity-90">Avós, tios e padrinhos mandam o abraço pelo Papai Noel, onde quer que estejam.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: What you'll receive -->
+    <section class="bg-cream px-4 py-14 text-center">
+      <h2 class="text-2xl font-black">Veja tudo o que você vai receber</h2>
+      <div class="mx-auto mt-8 grid max-w-3xl items-end gap-8 sm:grid-cols-[1.6fr_1fr]">
+        <div>
+          <video
+            src="assets/papai_noel_exemplo.mp4"
+            poster="assets/papai_noel_poster.jpg"
+            muted
+            loop
+            autoplay
+            playsinline
+            class="aspect-video w-full rounded-xl border-4 border-foreground object-cover shadow-xl"
+          ></video>
+          <p class="mt-3 font-extrabold">Vídeo na horizontal, para a TV</p>
+          <p class="text-sm text-muted-foreground">Para assistir na tela grande, junto com a família, na noite de Natal.</p>
+        </div>
+        <div>
+          <video
+            src="assets/papai_noel_exemplo.mp4"
+            poster="assets/papai_noel_poster.jpg"
+            muted
+            loop
+            autoplay
+            playsinline
+            class="phone-video-frame mx-auto rounded-2xl border-4 border-foreground object-cover shadow-xl"
+          ></video>
+          <p class="mt-3 font-extrabold">Vídeo na vertical, para o celular</p>
+          <p class="text-sm text-muted-foreground">Para enviar no WhatsApp para os avós, os tios e os padrinhos, e postar nos stories.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Who it's for -->
+    <section class="bg-background px-4 py-14 text-center">
+      <h2 class="mx-auto max-w-md text-2xl font-black">O vídeo personalizado do Papai Noel é para você que:</h2>
+      <ul class="mx-auto mt-6 max-w-xl space-y-2 text-left text-sm">
+        <li class="flex gap-3 rounded-lg bg-cream p-3">
+          <span class="grid size-5 shrink-0 place-items-center rounded-full bg-xmas text-[11px] font-black text-primary-foreground">✓</span>
+          Quer ver os olhos de quem você ama brilharem com a magia do Natal
+        </li>
+        <li class="flex gap-3 rounded-lg bg-cream p-3">
+          <span class="grid size-5 shrink-0 place-items-center rounded-full bg-xmas text-[11px] font-black text-primary-foreground">✓</span>
+          Quer manter vivo o espírito natalino
+        </li>
+        <li class="flex gap-3 rounded-lg bg-cream p-3">
+          <span class="grid size-5 shrink-0 place-items-center rounded-full bg-xmas text-[11px] font-black text-primary-foreground">✓</span>
+          Mora longe e quer estar presente mesmo assim
+        </li>
+        <li class="flex gap-3 rounded-lg bg-cream p-3">
+          <span class="grid size-5 shrink-0 place-items-center rounded-full bg-xmas text-[11px] font-black text-primary-foreground">✓</span>
+          Quer um presente que emociona a família e quebra o padrão
+        </li>
+        <li class="flex gap-3 rounded-lg bg-cream p-3">
+          <span class="grid size-5 shrink-0 place-items-center rounded-full bg-xmas text-[11px] font-black text-primary-foreground">✓</span>
+          Quer uma ajudinha do Papai Noel para tornar essa data especial
+        </li>
+        <li class="flex gap-3 rounded-lg bg-cream p-3">
+          <span class="grid size-5 shrink-0 place-items-center rounded-full bg-xmas text-[11px] font-black text-primary-foreground">✓</span>
+          Quer surpreender filhos, netos, sobrinhos, afilhados, os pais ou o seu amor
+        </li>
+      </ul>
+      <p class="mx-auto mt-6 max-w-md font-extrabold text-xmas">Se você se identificou com algum item acima, o vídeo personalizado do Papai Noel é o presente certo para quem você ama.</p>
+    </section>
+
+    <!-- Section 6: 3 steps -->
+    <section class="bg-cream px-4 py-14 text-center">
+      <h2 class="mx-auto max-w-md text-2xl font-black">3 passos para personalizar o vídeo do Papai Noel</h2>
+      <ol class="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-3">
+        <li class="rounded-2xl bg-card p-5 shadow">
+          <span class="mx-auto grid size-9 place-items-center rounded-full bg-xmas font-black text-primary-foreground">1</span>
+          <p class="mt-3 font-extrabold">Responda um quiz de menos de 1 minuto</p>
+          <p class="mt-1 text-sm text-muted-foreground">O nome, a idade, quem está mandando o recado, um motivo de orgulho e um combinado.</p>
+        </li>
+        <li class="rounded-2xl bg-card p-5 shadow">
+          <span class="mx-auto grid size-9 place-items-center rounded-full bg-xmas font-black text-primary-foreground">2</span>
+          <p class="mt-3 font-extrabold">Faça o pagamento</p>
+          <p class="mt-1 text-sm text-muted-foreground">M-Pesa ou e-Mola, e envie o comprovativo no WhatsApp <a href="https://wa.me/258870368811?text=Ol%C3%A1!%20Quero%20fazer%20o%20pagamento%20do%20v%C3%ADdeo%20do%20Papai%20Noel." target="_blank" rel="noopener noreferrer" class="wa-inline-link">870368811</a>.</p>
+        </li>
+        <li class="rounded-2xl bg-card p-5 shadow">
+          <span class="mx-auto grid size-9 place-items-center rounded-full bg-xmas font-black text-primary-foreground">3</span>
+          <p class="mt-3 font-extrabold">Receba o vídeo no seu WhatsApp</p>
+          <p class="mt-1 text-sm text-muted-foreground">Pronto para assistir e compartilhar com quem você quiser.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 7: Pricing 1 -->
+    <section class="bg-xmas-dark px-4 py-14 text-center text-primary-foreground">
+      <h2 class="text-2xl font-black text-gold">Quanto custa esse vídeo personalizado?</h2>
+      <div class="mx-auto mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl bg-card p-5 text-center text-card-foreground shadow-lg">
+          <p class="font-extrabold">Para uma pessoa</p>
+          <p class="mt-1 text-3xl font-black text-xmas">300 MT</p>
+          <p class="text-sm text-muted-foreground">2 crianças: 400 MT · 3 crianças: 500 MT</p>
+        </div>
+        <div class="rounded-2xl bg-card p-5 text-center text-card-foreground shadow-lg">
+          <p class="font-extrabold">Para mais crianças, em um vídeo só</p>
+          <p class="mt-1 text-3xl font-black text-xmas">400 MT</p>
+          <p class="text-sm text-muted-foreground">2 crianças (+ 100 MT por adicional) · Adulto ou adolescente: 300 MT</p>
+        </div>
+      </div>
+      <p class="mt-4 text-sm opacity-80">M-Pesa ou e-Mola · Envio do comprovativo pelo WhatsApp</p>
+      <div class="mt-4 flex justify-center">
+        <a
+          href="#quiz"
+          data-start-quiz
+          class="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-santa px-6 py-4 text-base font-extrabold text-primary-foreground shadow-lg shadow-santa/30 transition-transform hover:scale-[1.02]"
+        >
+          Personalizar o vídeo agora <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="mt-3 text-xs opacity-80">🔒 Pagamento seguro via M-Pesa ou e-Mola</p>
+    </section>
+
+    <!-- Section 8: Two options -->
+    <section class="bg-background px-4 py-14 text-center">
+      <h2 class="text-2xl font-black">Agora você tem duas opções</h2>
+      <div class="mx-auto mt-6 max-w-xl space-y-3 text-left text-sm">
+        <div class="rounded-xl bg-cream p-4">
+          <p class="text-xs font-black text-muted-foreground">OPÇÃO 1</p>
+          Deixar este Natal passar como os outros e dar mais um presente que provavelmente vai ser esquecido em poucos dias.
+        </div>
+        <div class="rounded-xl border-2 border-xmas bg-xmas/5 p-4">
+          <p class="text-xs font-black text-xmas">OPÇÃO 2</p>
+          Quebrar o padrão e enviar um vídeo personalizado do Papai Noel para quem você ama.
+        </div>
+      </div>
+      <p class="mx-auto mt-6 max-w-md font-extrabold text-xmas">Eu sei, e você também sabe: a opção 2 é a que a sua família vai lembrar para sempre.</p>
+    </section>
+
+    <!-- Section 9: Pricing 2 -->
+    <section class="bg-xmas-dark px-4 py-14 text-center text-primary-foreground">
+      <div class="mx-auto mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl bg-card p-5 text-center text-card-foreground shadow-lg">
+          <p class="font-extrabold">Para uma pessoa</p>
+          <p class="mt-1 text-3xl font-black text-xmas">300 MT</p>
+          <p class="text-sm text-muted-foreground">2 crianças: 400 MT · 3 crianças: 500 MT</p>
+        </div>
+        <div class="rounded-2xl bg-card p-5 text-center text-card-foreground shadow-lg">
+          <p class="font-extrabold">Para mais crianças, em um vídeo só</p>
+          <p class="mt-1 text-3xl font-black text-xmas">400 MT</p>
+          <p class="text-sm text-muted-foreground">2 crianças (+ 100 MT por adicional) · Adulto ou adolescente: 300 MT</p>
+        </div>
+      </div>
+      <p class="mt-4 text-sm opacity-80">M-Pesa ou e-Mola · Envio do comprovativo pelo WhatsApp</p>
+      <div class="mt-4 flex justify-center">
+        <a
+          href="#quiz"
+          data-start-quiz
+          class="inline-flex w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-santa px-6 py-4 text-base font-extrabold text-primary-foreground shadow-lg shadow-santa/30 transition-transform hover:scale-[1.02]"
+        >
+          Personalizar o vídeo agora <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="mt-3 text-xs opacity-80">🔒 Pagamento seguro via M-Pesa ou e-Mola</p>
+    </section>
+
+    <!-- Section 10: FAQ -->
+    <section class="bg-background px-4 py-14">
+      <h2 class="text-center text-2xl font-black">Perguntas frequentes</h2>
+      <div class="mx-auto mt-6 max-w-xl space-y-2">
+        <details class="group rounded-lg border bg-card p-4">
+          <summary class="flex cursor-pointer list-none justify-between text-sm font-extrabold">
+            Como recebo o vídeo?
+            <span class="group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">No WhatsApp que você informar, pronto para assistir e encaminhar. São dois arquivos: um na horizontal, para a TV, e um na vertical, para o celular.</p>
+        </details>
+        <details class="group rounded-lg border bg-card p-4">
+          <summary class="flex cursor-pointer list-none justify-between text-sm font-extrabold">
+            Qual é a duração do vídeo?
+            <span class="group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">Entre 50 segundos e pouco mais de 1 minuto, conforme as escolhas que você faz no quiz.</p>
+        </details>
+        <details class="group rounded-lg border bg-card p-4">
+          <summary class="flex cursor-pointer list-none justify-between text-sm font-extrabold">
+            O Papai Noel fala o nome certinho?
+            <span class="group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">Sim. O Papai Noel fala o nome do jeito que você escreveu, com pronúncia clara e natural em português.</p>
+        </details>
+        <details class="group rounded-lg border bg-card p-4">
+          <summary class="flex cursor-pointer list-none justify-between text-sm font-extrabold">
+            Como faço o pagamento?
+            <span class="group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">
+            Você pode pagar com <strong>M-Pesa</strong> (*150#) ou <strong>e-Mola</strong> (*898#) para o número <strong>870368811</strong>. Logo após efectuar a transferência, envie o comprovativo para o nosso WhatsApp clicando aqui:
+            <a href="https://wa.me/258870368811?text=Ol%C3%A1!%20Quero%20enviar%20o%20comprovativo%20de%20pagamento%20do%20v%C3%ADdeo%20do%20Papai%20Noel." target="_blank" rel="noopener noreferrer" class="wa-inline-link">WhatsApp 870368811</a>.
+          </p>
+        </details>
+        <details class="group rounded-lg border bg-card p-4">
+          <summary class="flex cursor-pointer list-none justify-between text-sm font-extrabold">
+            Posso fazer um vídeo para irmãos?
+            <span class="group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">Sim. Uma criança custa 300 meticais (300 MT); duas crianças, 400 meticais (400 MT); três crianças, 500 MT. Cada criança adicional acrescenta 100 MT. Escolha “Irmãos, primos ou um grupo” e informe a quantidade exata. Com 2 ou 3 crianças ele chama cada uma pelo nome; com mais, usa um nome para o grupo, como “queridos netinhos”.</p>
+        </details>
+        <details class="group rounded-lg border bg-card p-4">
+          <summary class="flex cursor-pointer list-none justify-between text-sm font-extrabold">
+            Como o vídeo é feito?
+            <span class="group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">O vídeo do Papai Noel é montado com as respostas que você dá no quiz, utilizando modelos avançados de inteligência artificial.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cream px-4 py-8 text-center text-xs text-muted-foreground">
+      <p class="space-x-3 underline">
+        <button type="button" data-open-modal="termos" class="underline">Termos de uso</button>
+        <button type="button" data-open-modal="privacidade" class="underline">Política de privacidade</button>
+        <a href="https://wa.me/258870368811?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20v%C3%ADdeo%20do%20Papai%20Noel." target="_blank" rel="noopener noreferrer" class="underline">Atendimento WhatsApp</a>
+      </p>
+      <p class="mt-4">© 2026 Vídeo do Papai Noel. Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <!-- Quiz View (exact interactive clone of /quiz with M-Pesa & e-Mola + WhatsApp 870368811 proof) -->
+  <main id="quiz-view" class="quiz-bg hidden min-h-screen font-sans text-foreground">
+    <header class="sticky top-0 z-10 bg-linear-to-r from-xmas-dark to-xmas px-4 py-3 text-primary-foreground shadow-md">
+      <div class="mx-auto flex max-w-lg items-center gap-3">
+        <button id="quiz-back-btn" type="button" aria-label="Voltar" class="text-xl font-black">←</button>
+        <img src="assets/papai_noel_poster.jpg" alt="Papai Noel" class="size-10 rounded-full object-cover ring-2 ring-gold" />
+        <div class="h-2.5 flex-1 overflow-hidden rounded-full bg-primary-foreground/20">
+          <div id="quiz-progress-bar" class="h-full rounded-full bg-gold transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-lg px-4 py-8">
+      <div id="quiz-card" class="rounded-3xl border border-border/60 bg-card/70 p-5 shadow-xl backdrop-blur-sm sm:p-7"></div>
+    </div>
+  </main>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="legal-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="legal-modal-card">
+      <div class="flex items-center justify-between gap-4 border-b pb-3">
+        <h3 id="legal-modal-title" class="text-lg font-black text-xmas-dark"></h3>
+        <button id="legal-modal-close" type="button" class="text-2xl font-bold leading-none text-muted-foreground hover:text-foreground" aria-label="Fechar">×</button>
+      </div>
+      <div id="legal-modal-body" class="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
