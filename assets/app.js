@@ -7,67 +7,284 @@
   const PRICE_SINGLE = 300;
   const PRICE_ADDITIONAL_CHILD = 100;
 
-  const SENDERS = [
-    ["Mamãe", "a sua mamãe", "f"],
-    ["Papai", "o seu papai", "m"],
-    ["Mamãe e papai", "a mamãe e o papai", "p"],
-    ["Vovó", "a sua vovó", "f"],
-    ["Vovô", "o seu vovô", "m"],
-    ["Vovó e vovô", "a vovó e o vovô", "p"],
-    ["Madrinha", "a sua madrinha", "f"],
-    ["Padrinho", "o seu padrinho", "m"],
-    ["Titia", "a sua titia", "f"],
-    ["Titio", "o seu titio", "m"],
-    ["Bisavó", "a sua bisavó", "f"],
-    ["Bisavô", "o seu bisavô", "m"],
-    ["A família toda", "a sua família toda", "p"],
-  ];
+  // Audience-specific quiz content (tailored for children, groups, teens & adults)
+  const AUDIENCE_DATA = {
+    crianca: {
+      label: "Uma criança",
+      nameTitle: "Qual é o nome da criança?",
+      nameSubtitle: "Digite o nome como ela é chamada em casa.",
+      namePlaceholder: "Ex.: Alice, Mateus…",
+      ageTitle: (name) => `Quantos anos ${name} vai ter neste Natal?`,
+      ageSubtitle: "O Papai Noel comenta como cresceu.",
+      senderTitle: "Em nome de quem o vídeo vai ser enviado?",
+      senderSubtitle: (name) => `O Papai Noel conta que essa pessoa escreveu para ele contando sobre ${name}.`,
+      prideTitle: (name) => `Qual foi o maior motivo de orgulho que ${name} deu este ano?`,
+      prideSubtitle: "O Papai Noel vai elogiar.",
+      agreementTitle: (name) => `Que combinado o Papai Noel faz com ${name}?`,
+      agreementSubtitle: "“Agora, uma coisa muito importante! No ano que vem…”",
+      senders: [
+        ["Mamãe", "a sua mamãe", "f", "na sua mamãe"],
+        ["Papai", "o seu papai", "m", "no seu papai"],
+        ["Mamãe e papai", "a mamãe e o papai", "p", "na mamãe e no papai"],
+        ["Vovó", "a sua vovó", "f", "na sua vovó"],
+        ["Vovô", "o seu vovô", "m", "no seu vovô"],
+        ["Vovó e vovô", "a vovó e o vovô", "p", "na vovó e no vovô"],
+        ["Madrinha", "a sua madrinha", "f", "na sua madrinha"],
+        ["Padrinho", "o seu padrinho", "m", "no seu padrinho"],
+        ["Titia", "a sua titia", "f", "na sua titia"],
+        ["Titio", "o seu titio", "m", "no seu titio"],
+        ["Bisavó", "a sua bisavó", "f", "na sua bisavó"],
+        ["Bisavô", "o seu bisavô", "m", "no seu bisavô"],
+        ["A família toda", "a sua família toda", "p", "em toda a sua família"],
+      ],
+      pride: [
+        "Aprendeu a ler",
+        "Escreve o próprio nome",
+        "Anda de bicicleta",
+        "Tirou as rodinhas",
+        "Aprendeu a nadar",
+        "Deu tchau para a chupeta",
+        "Deu tchau para a fralda",
+        "Dorme na própria caminha",
+        "Escola nova com coragem",
+        "Fez amigos novos",
+        "Se esforçou na escola",
+        "Ajudou em casa",
+        "Dividiu os brinquedos",
+        "Recebeu o bebê da família",
+        "Passou de ano",
+        "Ganhou uma medalha",
+        "Coração enorme",
+        "Fez todo mundo sorrir",
+      ],
+      agreements: [
+        "escovar os dentes todo dia",
+        "guardar os brinquedos depois de brincar",
+        "obedecer a mamãe e o papai",
+        "dormir na hora certa",
+        "comer frutas e verduras",
+        "tomar banho sem reclamar",
+        "ajudar em casa",
+        "pedir por favor e agradecer",
+        "fazer a lição de casa com capricho",
+        "dividir os seus brinquedos",
+        "usar menos o telemóvel e o tablet",
+        "ler um livrinho antes de dormir",
+        "ter paciência com os seus irmãos",
+        "falar sempre a verdade",
+      ],
+      ageScriptLine: (age) =>
+        `Você já está com ${age === 0 ? "quase um aninho" : `${age} anos`}! Como você cresceu!`,
+      agreementScriptLine: (text) =>
+        `Agora, uma coisa muito importante! No ano que vem, você vai <b>${escapeHtml(text)}</b>. Combinado?`,
+    },
 
-  const PRIDE_REASONS = [
-    "Aprendeu a ler",
-    "Escreve o próprio nome",
-    "Anda de bicicleta",
-    "Tirou as rodinhas",
-    "Aprendeu a nadar",
-    "Deu tchau para a chupeta",
-    "Deu tchau para a fralda",
-    "Dorme na própria caminha",
-    "Escola nova com coragem",
-    "Fez amigos novos",
-    "Se esforçou na escola",
-    "Ajudou em casa",
-    "Dividiu os brinquedos",
-    "Recebeu o bebê da família",
-    "Passou de ano",
-    "Ganhou uma medalha",
-    "Coração enorme",
-    "Fez todo mundo sorrir",
-  ];
+    grupo: {
+      label: "Grupo / família",
+      nameTitle: (count) => `Quais são os nomes das ${count} pessoas?`,
+      nameSubtitle: "Digite cada nome como é chamado em casa ou na família.",
+      namePlaceholder: (idx) => `Nome da ${idx + 1}ª pessoa`,
+      ageTitle: (name) => `Quantos anos ${name} têm?`,
+      ageSubtitle: "",
+      senderTitle: "Em nome de quem o vídeo vai ser enviado?",
+      senderSubtitle: (name) => `O Papai Noel conta que essa pessoa escreveu falando com carinho sobre ${name}.`,
+      prideTitle: (name) => `Qual foi o maior motivo de orgulho de ${name} este ano?`,
+      prideSubtitle: "O Papai Noel vai elogiar o grupo todo.",
+      agreementTitle: (name) => `Que combinado o Papai Noel faz com ${name}?`,
+      agreementSubtitle: "“Agora, uma coisa muito importante! No ano que vem…”",
+      groupNames: [
+        "Querida família",
+        "Queridos filhos",
+        "Queridos irmãos",
+        "Queridos primos",
+        "Queridos netinhos",
+        "Queridos sobrinhos",
+        "Queridas crianças",
+        "Queridos afilhados",
+      ],
+      senders: [
+        ["Mamãe", "a mamãe", "f", "na mamãe"],
+        ["Papai", "o papai", "m", "no papai"],
+        ["Mamãe e papai", "a mamãe e o papai", "p", "na mamãe e no papai"],
+        ["Vovó", "a vovó", "f", "na vovó"],
+        ["Vovô", "o vovô", "m", "no vovô"],
+        ["Vovó e vovô", "a vovó e o vovô", "p", "na vovó e no vovô"],
+        ["Filho / Filha", "o seu filho", "m", "no vosso filho"],
+        ["Irmão / Irmã", "o irmão ou a irmã", "m", "nos vossos irmãos"],
+        ["Madrinha", "a madrinha", "f", "na madrinha"],
+        ["Padrinho", "o padrinho", "m", "no padrinho"],
+        ["Titia / Titio", "a titia e o titio", "p", "nos tios"],
+        ["Alguém especial", "alguém muito especial", "s", "em quem ama vocês"],
+        ["A família toda", "toda a família", "p", "em toda a família"],
+      ],
+      pride: [
+        "Se esforçaram na escola",
+        "Ajudaram em casa",
+        "Dividiram as coisas",
+        "Cuidaram uns dos outros",
+        "Fizeram amigos novos",
+        "Passaram de ano",
+        "Tiraram boas notas",
+        "Aprenderam coisas novas",
+        "Foram muito corajosos",
+        "Superaram um ano difícil",
+        "Encheram a casa de alegria",
+        "Têm um coração enorme",
+        "Fizeram a família sorrir",
+        "Mantiveram a união",
+      ],
+      agreements: [
+        "ajudar mais em casa",
+        "cuidar bem uns dos outros",
+        "estudar e correr atrás dos sonhos",
+        "respeitar sempre os mais velhos",
+        "guardar os brinquedos depois de brincar",
+        "dormir na hora certa",
+        "comer frutas e verduras",
+        "dividir as coisas sem brigar",
+        "usar menos o telemóvel",
+        "pedir por favor e agradecer",
+        "falar sempre a verdade",
+        "continuar sendo muito unidos",
+      ],
+      ageScriptLine: () => "",
+      agreementScriptLine: (text) =>
+        `Agora, uma coisa muito importante! No ano que vem, vocês vão <b>${escapeHtml(text)}</b>. Combinado?`,
+    },
 
-  const AGREEMENTS = [
-    "escovar os dentes todo dia",
-    "guardar os brinquedos depois de brincar",
-    "obedecer a mamãe e o papai",
-    "dormir na hora certa",
-    "comer frutas e verduras",
-    "tomar banho sem reclamar",
-    "ajudar em casa",
-    "pedir por favor e agradecer",
-    "fazer a lição de casa com capricho",
-    "dividir os seus brinquedos",
-    "usar menos o celular e o tablet",
-    "ler um livrinho antes de dormir",
-    "ter paciência com os seus irmãos",
-    "falar sempre a verdade",
-  ];
+    adolescente: {
+      label: "Um adolescente",
+      nameTitle: "Qual é o nome do(a) adolescente?",
+      nameSubtitle: "Digite o nome como ele(a) é chamado(a) em casa ou pelos amigos.",
+      namePlaceholder: "Ex.: Tiago, Sara…",
+      ageTitle: (name) => `Quantos anos ${name} faz neste Natal?`,
+      ageSubtitle: "O Papai Noel reconhece a nova fase e o amadurecimento.",
+      senderTitle: "Em nome de quem o vídeo vai ser enviado?",
+      senderSubtitle: (name) => `O Papai Noel conta que essa pessoa escreveu falando sobre ${name}.`,
+      prideTitle: (name) => `Qual foi a maior conquista de ${name} este ano?`,
+      prideSubtitle: "Escolha o motivo de orgulho que o Papai Noel vai elogiar.",
+      agreementTitle: (name) => `Que conselho ou combinado o Papai Noel deixa para ${name}?`,
+      agreementSubtitle: "Uma mensagem marcante para o próximo ano.",
+      senders: [
+        ["Mamãe", "a sua mamãe", "f", "na sua mamãe"],
+        ["Papai", "o seu papai", "m", "no seu papai"],
+        ["Mamãe e papai", "a mamãe e o papai", "p", "na mamãe e no papai"],
+        ["Vovó", "a sua vovó", "f", "na sua vovó"],
+        ["Vovô", "o seu vovô", "m", "no seu vovô"],
+        ["Vovó e vovô", "a vovó e o vovô", "p", "na vovó e no vovô"],
+        ["Irmão / Irmã", "o seu irmão", "m", "em quem cresceu contigo"],
+        ["Madrinha", "a sua madrinha", "f", "na sua madrinha"],
+        ["Padrinho", "o seu padrinho", "m", "no seu padrinho"],
+        ["Titia / Titio", "os seus tios", "p", "nos seus tios"],
+        ["Melhor amigo(a)", "uma grande amizade", "f", "nessa amizade especial"],
+        ["Namorado(a)", "o seu amor", "m", "no seu amor"],
+        ["A família toda", "toda a sua família", "p", "em toda a sua família"],
+      ],
+      pride: [
+        "Passou de ano",
+        "Se esforçou nos estudos",
+        "Tirou boas notas",
+        "Evoluiu no desporto",
+        "Fez novos amigos",
+        "Ajudou mais em casa",
+        "Mostrou mais maturidade",
+        "Aprendeu uma habilidade nova",
+        "Correu atrás dos sonhos",
+        "Teve coragem nos desafios",
+        "Conquistou um objetivo",
+        "Superou um ano difícil",
+        "Apoiou a família",
+        "Fez todo mundo sorrir",
+        "Tem um coração enorme",
+        "Nunca desistiu",
+      ],
+      agreements: [
+        "focar nos estudos e no futuro",
+        "usar menos o telemóvel",
+        "dormir melhor e mais cedo",
+        "ajudar mais em casa sem precisar pedir",
+        "ter mais paciência com a família",
+        "praticar desporto regularmente",
+        "cuidar melhor da saúde",
+        "ler mais livros",
+        "correr atrás dos teus sonhos",
+        "poupar melhor o dinheiro",
+        "ser mais organizado(a)",
+        "manter sempre as boas amizades",
+      ],
+      ageScriptLine: (age) =>
+        `Você já está com ${age} anos! Está se tornando uma pessoa incrível!`,
+      agreementScriptLine: (text) =>
+        `No ano que vem, lembre-se deste combinado especial: <b>${escapeHtml(text)}</b>. Combinado?`,
+    },
 
-  const GROUP_NAMES = [
-    "Queridos netinhos",
-    "Queridos filhos",
-    "Queridos sobrinhos",
-    "Queridas crianças",
-    "Queridos afilhados",
-  ];
+    adulto: {
+      label: "Um adulto",
+      nameTitle: "Qual é o nome da pessoa?",
+      nameSubtitle: "Digite o nome ou apelido como quer que o Papai Noel chame (ex.: Carlos, Mariana, Tia Rosa).",
+      namePlaceholder: "Ex.: Carlos, Mariana…",
+      ageTitle: (name) => `Qual é a idade de ${name}?`,
+      ageSubtitle: "O Papai Noel adapta o tom da mensagem para a idade real.",
+      senderTitle: "Quem está enviando esta homenagem?",
+      senderSubtitle: (name) => `O Papai Noel dirá que essa pessoa escreveu contando sobre ${name}.`,
+      prideTitle: (name) => `O que mais te orgulha em ${name} este ano?`,
+      prideSubtitle: "Escolha uma conquista ou qualidade real para o Papai Noel destacar.",
+      agreementTitle: (name) => `Que desejo ou desafio de ano novo o Papai Noel deixa para ${name}?`,
+      agreementSubtitle: "Um conselho leve, carinhoso e à altura de um adulto.",
+      senders: [
+        ["Esposo / Marido", "o seu marido", "m", "no seu marido"],
+        ["Esposa / Mulher", "a sua esposa", "f", "na sua esposa"],
+        ["Namorado(a)", "o seu amor", "m", "no seu amor"],
+        ["Filho(a)", "o seu filho", "m", "no seu filho"],
+        ["Os filhos", "os seus filhos", "p", "nos seus filhos"],
+        ["Mãe", "a sua mãe", "f", "na sua mãe"],
+        ["Pai", "o seu pai", "m", "no seu pai"],
+        ["Os pais", "os seus pais", "p", "nos seus pais"],
+        ["Irmão / Irmã", "o seu irmão ou irmã", "m", "no seu irmão ou irmã"],
+        ["Amigo(a)", "um grande amigo", "m", "nessa grande amizade"],
+        ["Prima(o)", "a família", "f", "em quem te estima tanto"],
+        ["Colegas de trabalho", "os seus colegas", "p", "nos seus colegas"],
+        ["Toda a família", "toda a sua família", "p", "em toda a sua família"],
+        ["Alguém especial", "alguém muito especial", "s", "em alguém muito especial"],
+      ],
+      pride: [
+        "Trabalhou duro o ano todo",
+        "Cuidou muito bem da família",
+        "Superou grandes desafios",
+        "Conquistou um novo emprego",
+        "Fez o negócio crescer",
+        "Realizou um grande sonho",
+        "Concluiu os estudos",
+        "Evoluiu na carreira",
+        "Nunca desistiu dos objetivos",
+        "Sempre esteve presente",
+        "Espalhou alegria por onde passou",
+        "Cuidou de quem ama",
+        "Teve muita fé e coragem",
+        "Ajudou muita gente",
+        "Fez a diferença neste ano",
+        "Tem um coração gigante",
+      ],
+      agreements: [
+        "descansar mais e cuidar da saúde",
+        "separar mais tempo para a família",
+        "celebrar mais as próprias conquistas",
+        "realizar aquela viagem planeada",
+        "avançar naquele grande projecto",
+        "poupar e investir no futuro",
+        "sorrir mais e stressar menos",
+        "praticar mais exercício físico",
+        "aproveitar os pequenos momentos",
+        "continuar espalhando bondade",
+        "dizer mais vezes “eu te amo”",
+        "priorizar a própria paz e felicidade",
+      ],
+      ageScriptLine: (age) =>
+        `Com ${age} anos, quanta história bonita e quanta força você já construiu!`,
+      agreementScriptLine: (text) =>
+        `Para o novo ano, deixo um pedido especial: lembre-se de <b>${escapeHtml(text)}</b>. Combinado?`,
+    },
+  };
 
   const LEGAL_CONTENT = {
     termos: {
@@ -108,6 +325,7 @@
     stepIndex: 0,
     showMoreQtd: false,
     moreQtdValue: "4",
+    customAgeValue: "",
     payMethod: "mpesa", // "mpesa" | "emola"
     buyerName: "",
     txRef: "",
@@ -139,6 +357,21 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getAudienceKey() {
+    return state.answers.publico && AUDIENCE_DATA[state.answers.publico]
+      ? state.answers.publico
+      : "crianca";
+  }
+
+  function getCfg() {
+    return AUDIENCE_DATA[getAudienceKey()];
+  }
+
+  function findSenderInfo(label) {
+    const cfg = getCfg();
+    return cfg.senders.find((s) => s[0] === label) || null;
+  }
+
   function calculatePriceMT(publico, qtd) {
     if (publico === "grupo") {
       const count = Number.isInteger(qtd) && qtd >= 2 ? qtd : 2;
@@ -166,19 +399,10 @@
   function getDisplayName() {
     const { publico, qtd, grupoNome, nomes } = state.answers;
     if (publico === "grupo") {
-      if ((qtd ?? 2) >= 4) return grupoNome || "as crianças";
+      if ((qtd ?? 2) >= 4) return grupoNome || "a família";
       return nomes.filter((n) => n.trim()).join(" e ");
     }
-    return (nomes[0] || "").trim() || "a criança";
-  }
-
-  function formatAbracoTarget(senderPhrase) {
-    if (!senderPhrase) return "quem te ama";
-    return senderPhrase
-      .replace(/^a /, "na ")
-      .replace(/^o /, "no ")
-      .replace(" e a ", " e na ")
-      .replace(" e o ", " e no ");
+    return (nomes[0] || "").trim() || (publico === "adulto" ? "essa pessoa especial" : "a criança");
   }
 
   function formatMozPhone(raw) {
@@ -201,6 +425,25 @@
     return digits.length >= 9;
   }
 
+  function getFarewellAbraco(senderInfo, isGroup, isAdult) {
+    const target = senderInfo ? senderInfo[3] : isGroup ? "em quem ama vocês" : "em quem te ama";
+    if (isAdult) {
+      return `Mande um abraço bem forte ${target} por mim. O Papai Noel admira muito você!`;
+    }
+    return `Dá um abraço bem apertado ${target}. O Papai Noel gosta muito de ${isGroup ? "vocês" : "você"}!`;
+  }
+
+  function getFarewellLonge(senderInfo, isGroup, isAdult) {
+    const who = senderInfo ? senderInfo[1] : "quem te ama";
+    const pluralSender = senderInfo?.[2] === "p";
+    const lovesVerb = pluralSender ? "amam" : "ama";
+    const targetPronoun = isGroup ? "vocês" : "você";
+    if (isAdult) {
+      return `Saiba que, mesmo de longe, ${who} ${lovesVerb} muito ${targetPronoun} e tem um carinho enorme por tudo o que você é.`;
+    }
+    return `Saiba que, mesmo de longe, ${who} ${lovesVerb} muito ${targetPronoun} e não ${pluralSender ? "param" : "para"} de pensar em ${targetPronoun}.`;
+  }
+
   function buildWhatsAppProofUrl() {
     const a = state.answers;
     const isGroup = a.publico === "grupo";
@@ -209,7 +452,7 @@
     const nameLabel = getDisplayName();
     const tipoLabel =
       a.publico === "grupo"
-        ? `Grupo (${a.qtd ?? 2} crianças)`
+        ? `Grupo / Família (${a.qtd ?? 2} pessoas)`
         : a.publico === "adulto"
         ? "Adulto"
         : a.publico === "adolescente"
@@ -252,7 +495,7 @@
       lines.push(`• Motivo de orgulho: ${a.orgulho}`);
     }
     if (a.combinado) {
-      lines.push(`• Combinado: ${a.combinado}`);
+      lines.push(`• Combinado / Desejo: ${a.combinado}`);
     }
 
     lines.push("", "(Vou anexar o comprovativo de pagamento logo abaixo.)");
@@ -379,9 +622,12 @@
 
     quizBackBtn.classList.toggle("invisible", step === "montando");
 
+    const cfg = getCfg();
+    const audienceKey = getAudienceKey();
     const name = getDisplayName();
-    const isGroup = state.answers.publico === "grupo";
-    const senderInfo = SENDERS.find((s) => s[0] === state.answers.remetente);
+    const isGroup = audienceKey === "grupo";
+    const isAdult = audienceKey === "adulto";
+    const senderInfo = findSenderInfo(state.answers.remetente);
 
     quizCard.classList.remove("quiz-step-enter");
     void quizCard.offsetWidth; // trigger reflow for smooth animation
@@ -389,21 +635,36 @@
 
     if (step === "publico") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Para quem é o vídeo do Papai Noel?", "O Papai Noel fala o nome no começo e no fim do vídeo.")}
+        ${renderHeaderHtml("Para quem é o vídeo do Papai Noel?", "O vídeo é totalmente adaptado para a idade e o perfil de quem vai receber.")}
         <div class="space-y-3">
-          ${renderOptionBtn("👧 Uma criança", { data: { publico: "crianca" } })}
-          ${renderOptionBtn("👨‍👧‍👦 Irmãos, primos ou um grupo", { data: { publico: "grupo" } })}
-          ${renderOptionBtn("🧑 Um adulto", { data: { publico: "adulto" } })}
-          ${renderOptionBtn("🧒 Um adolescente", { data: { publico: "adolescente" } })}
+          ${renderOptionBtn("👧 Uma criança", { sub: "Mensagem mágica e divertida (0 a 12 anos)", data: { publico: "crianca" } })}
+          ${renderOptionBtn("👨‍👧‍👦 Irmãos, primos ou família", { sub: "Um vídeo especial para várias pessoas juntas", data: { publico: "grupo" } })}
+          ${renderOptionBtn("🧑 Um adulto", { sub: "Opções e mensagens pensadas para adultos (18+)", data: { publico: "adulto" } })}
+          ${renderOptionBtn("🧒 Um adolescente", { sub: "Tom jovem, conquistas e metas reais (13 a 17 anos)", data: { publico: "adolescente" } })}
         </div>
       `;
       quizCard.querySelectorAll("[data-publico]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const val = btn.dataset.publico;
+          const prev = state.answers.publico;
+          // Reset incompatible fields if audience changed
+          const resetPatch =
+            prev && prev !== val
+              ? {
+                  qtd: undefined,
+                  grupoNome: undefined,
+                  idade: undefined,
+                  remetente: undefined,
+                  despedida: undefined,
+                  orgulho: undefined,
+                  combinado: undefined,
+                }
+              : {};
+          state.customAgeValue = "";
           if (val === "grupo") {
-            setAnswersAndAdvance({ publico: "grupo" });
+            setAnswersAndAdvance({ ...resetPatch, publico: "grupo" });
           } else {
-            setAnswersAndAdvance({ publico: val, qtd: undefined, nomes: [""] });
+            setAnswersAndAdvance({ ...resetPatch, publico: val, qtd: undefined, nomes: prev === val ? state.answers.nomes : [""] });
           }
         });
       });
@@ -414,16 +675,16 @@
       const moreCount = Number(state.moreQtdValue);
       const validMore = Number.isSafeInteger(moreCount) && moreCount >= 4 && moreCount <= 100;
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Quantas crianças?", "O Papai Noel fala com todas juntas.")}
+        ${renderHeaderHtml("Quantas pessoas vão participar do vídeo?", "O Papai Noel fala com todas juntas.")}
         <div class="space-y-3">
-          ${renderOptionBtn("2 crianças", { sub: "400 MT · Ele fala os dois nomes", data: { qtd: "2" } })}
-          ${renderOptionBtn("3 crianças", { sub: "500 MT · Ele fala os três nomes", data: { qtd: "3" } })}
-          ${renderOptionBtn("Mais de 3 crianças", { sub: "Informe a quantidade exata para calcular o preço", data: { qtd: "more" } })}
+          ${renderOptionBtn("2 pessoas", { sub: "400 MT · Ele fala os dois nomes", data: { qtd: "2" } })}
+          ${renderOptionBtn("3 pessoas", { sub: "500 MT · Ele fala os três nomes", data: { qtd: "3" } })}
+          ${renderOptionBtn("Mais de 3 pessoas", { sub: "Informe a quantidade exata para calcular o preço", data: { qtd: "more" } })}
         </div>
         <div id="more-qtd-box" class="mt-4 ${state.showMoreQtd ? "" : "hidden"}">
-          <label for="quantidade-criancas" class="font-bold">Quantidade de crianças</label>
-          <input id="quantidade-criancas" type="number" min="4" max="100" step="1" value="${escapeHtml(state.moreQtdValue)}" class="quiz-input mt-2 w-full rounded-2xl border-2 border-border bg-background p-4 font-bold outline-hidden transition" />
-          <p id="more-qtd-price" class="mt-2 text-sm">${validMore ? `${moreCount} crianças: <strong>${calculatePriceMT("grupo", moreCount)} MT</strong>. ` : ""}Cada criança adicional: + 100 MT.</p>
+          <label for="quantidade-pessoas" class="font-bold">Quantidade de pessoas</label>
+          <input id="quantidade-pessoas" type="number" min="4" max="100" step="1" value="${escapeHtml(state.moreQtdValue)}" class="quiz-input mt-2 w-full rounded-2xl border-2 border-border bg-background p-4 font-bold outline-hidden transition" />
+          <p id="more-qtd-price" class="mt-2 text-sm">${validMore ? `${moreCount} pessoas: <strong>${calculatePriceMT("grupo", moreCount)} MT</strong>. ` : ""}Cada pessoa adicional: + 100 MT.</p>
           ${renderContinueBtn("qtd-more-btn", !validMore)}
         </div>
       `;
@@ -434,7 +695,7 @@
           if (val === "more") {
             state.showMoreQtd = true;
             document.getElementById("more-qtd-box").classList.remove("hidden");
-            document.getElementById("quantidade-criancas").focus();
+            document.getElementById("quantidade-pessoas").focus();
           } else {
             const count = Number(val);
             setAnswersAndAdvance({ qtd: count, nomes: Array(count).fill("") });
@@ -442,7 +703,7 @@
         });
       });
 
-      const moreInput = document.getElementById("quantidade-criancas");
+      const moreInput = document.getElementById("quantidade-pessoas");
       const moreBtn = document.getElementById("qtd-more-btn");
       const morePrice = document.getElementById("more-qtd-price");
 
@@ -453,8 +714,8 @@
           const ok = Number.isSafeInteger(n) && n >= 4 && n <= 100;
           moreBtn.disabled = !ok;
           morePrice.innerHTML = ok
-            ? `${n} crianças: <strong>${calculatePriceMT("grupo", n)} MT</strong>. Cada criança adicional: + 100 MT.`
-            : "Informe um número válido (4 ou mais). Cada criança adicional: + 100 MT.";
+            ? `${n} pessoas: <strong>${calculatePriceMT("grupo", n)} MT</strong>. Cada pessoa adicional: + 100 MT.`
+            : "Informe um número válido (4 ou mais). Cada pessoa adicional: + 100 MT.";
         });
       }
       if (moreBtn) {
@@ -470,33 +731,28 @@
 
     if (step === "nomes") {
       const count = state.answers.nomes.length;
-      const title =
-        count > 1
-          ? `Quais são os nomes das ${count} crianças?`
-          : state.answers.publico === "adulto"
-          ? "Qual é o nome do adulto?"
-          : state.answers.publico === "adolescente"
-          ? "Qual é o nome do adolescente?"
-          : "Qual é o nome da criança?";
+      const title = isGroup ? cfg.nameTitle(count) : cfg.nameTitle;
+      const subtitle = cfg.nameSubtitle;
 
       const inputsHtml = state.answers.nomes
-        .map(
-          (val, idx) => `
-          <input
-            type="text"
-            data-name-idx="${idx}"
-            maxlength="24"
-            value="${escapeHtml(val)}"
-            placeholder="${count > 1 ? `Nome da ${idx + 1}ª criança` : "Nome"}"
-            class="quiz-input w-full rounded-2xl border-2 border-border bg-background p-4 text-lg font-bold outline-hidden transition"
-          />
-        `
-        )
+        .map((val, idx) => {
+          const ph = isGroup ? cfg.namePlaceholder(idx) : cfg.namePlaceholder;
+          return `
+            <input
+              type="text"
+              data-name-idx="${idx}"
+              maxlength="24"
+              value="${escapeHtml(val)}"
+              placeholder="${escapeHtml(ph)}"
+              class="quiz-input w-full rounded-2xl border-2 border-border bg-background p-4 text-lg font-bold outline-hidden transition"
+            />
+          `;
+        })
         .join("");
 
       const allValid = state.answers.nomes.every((n) => n.trim().length >= 2);
       quizCard.innerHTML = `
-        ${renderHeaderHtml(title, "Digite o nome como ele é chamado em casa.")}
+        ${renderHeaderHtml(title, subtitle)}
         <div class="space-y-3">${inputsHtml}</div>
         <p id="names-preview" class="mt-3 text-sm font-semibold text-xmas ${allValid ? "" : "hidden"}">
           Perfeito: o Papai Noel vai falar “${escapeHtml(getDisplayName())}”. Pode continuar.
@@ -544,9 +800,9 @@
 
     if (step === "grupoNome") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Como o Papai Noel chama as crianças?", "Ele usa um nome carinhoso para o grupo todo.")}
+        ${renderHeaderHtml("Como o Papai Noel chama o grupo?", "Ele usa uma saudação carinhosa para todo mundo junto.")}
         <div class="space-y-3">
-          ${GROUP_NAMES.map((gn) => renderOptionBtn(gn, { data: { gruponome: gn } })).join("")}
+          ${AUDIENCE_DATA.grupo.groupNames.map((gn) => renderOptionBtn(gn, { data: { gruponome: gn } })).join("")}
         </div>
       `;
       quizCard.querySelectorAll("[data-gruponome]").forEach((btn) => {
@@ -558,8 +814,8 @@
     }
 
     if (step === "idade") {
-      const minAge = state.answers.publico === "adulto" ? 18 : state.answers.publico === "adolescente" ? 13 : 0;
-      const maxAge = state.answers.publico === "adulto" ? 105 : state.answers.publico === "adolescente" ? 17 : 12;
+      const minAge = isAdult ? 18 : audienceKey === "adolescente" ? 13 : 0;
+      const maxAge = isAdult ? 105 : audienceKey === "adolescente" ? 17 : 12;
       const gridLen = Math.min(maxAge - minAge + 1, 20);
       const agesHtml = Array.from({ length: gridLen }, (_, i) => minAge + i)
         .map(
@@ -571,13 +827,23 @@
         )
         .join("");
 
-      const adultExtra =
-        state.answers.publico === "adulto"
-          ? `<input id="custom-age-input" type="number" min="18" max="105" placeholder="Outra idade (pressione Enter)" class="quiz-input mt-3 w-full rounded-xl border-2 border-border bg-card p-3 font-bold outline-hidden transition" />`
-          : "";
+      const customAgeNum = Number(state.customAgeValue);
+      const validCustomAge = Number.isInteger(customAgeNum) && customAgeNum >= 18 && customAgeNum <= 105;
+
+      const adultExtra = isAdult
+        ? `
+          <div class="mt-4 space-y-2 rounded-2xl bg-cream p-3">
+            <label for="custom-age-input" class="block text-sm font-bold text-xmas-dark">Outra idade (18 a 105 anos)</label>
+            <input id="custom-age-input" type="number" min="18" max="105" value="${escapeHtml(state.customAgeValue)}" placeholder="Ex.: 42" class="quiz-input w-full rounded-xl border-2 border-border bg-background p-3 font-bold outline-hidden transition" />
+            <button id="custom-age-next-btn" type="button" ${validCustomAge ? "" : "disabled"} class="btn-santa-3d w-full rounded-xl bg-santa py-3 text-base font-extrabold text-primary-foreground disabled:opacity-40 disabled:shadow-none">
+              Continuar com essa idade →
+            </button>
+          </div>
+        `
+        : "";
 
       quizCard.innerHTML = `
-        ${renderHeaderHtml(`Quantos anos ${name} vai ter neste Natal?`, "O Papai Noel comenta como cresceu.")}
+        ${renderHeaderHtml(cfg.ageTitle(name), cfg.ageSubtitle)}
         <div class="grid grid-cols-4 gap-2">${agesHtml}</div>
         ${adultExtra}
       `;
@@ -589,13 +855,22 @@
       });
 
       const customAge = document.getElementById("custom-age-input");
-      if (customAge) {
+      const customAgeBtn = document.getElementById("custom-age-next-btn");
+      if (customAge && customAgeBtn) {
+        customAge.addEventListener("input", () => {
+          state.customAgeValue = customAge.value;
+          const val = Number(customAge.value);
+          customAgeBtn.disabled = !(Number.isInteger(val) && val >= 18 && val <= 105);
+        });
         customAge.addEventListener("keydown", (ev) => {
-          if (ev.key === "Enter") {
-            const val = Number(customAge.value);
-            if (val >= 18 && val <= 105) {
-              setAnswersAndAdvance({ idade: val });
-            }
+          if (ev.key === "Enter" && !customAgeBtn.disabled) {
+            customAgeBtn.click();
+          }
+        });
+        customAgeBtn.addEventListener("click", () => {
+          const val = Number(state.customAgeValue);
+          if (Number.isInteger(val) && val >= 18 && val <= 105) {
+            setAnswersAndAdvance({ idade: val });
           }
         });
       }
@@ -604,12 +879,9 @@
 
     if (step === "remetente") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml(
-          "Em nome de quem o vídeo vai ser enviado?",
-          `O Papai Noel conta que essa pessoa escreveu para ele contando sobre ${name}.`
-        )}
+        ${renderHeaderHtml(cfg.senderTitle, cfg.senderSubtitle(name))}
         <div class="grid grid-cols-2 gap-2">
-          ${SENDERS.map(([label]) => renderOptionBtn(label, { data: { remetente: label } })).join("")}
+          ${cfg.senders.map(([label]) => renderOptionBtn(label, { data: { remetente: label } })).join("")}
         </div>
       `;
       quizCard.querySelectorAll("[data-remetente]").forEach((btn) => {
@@ -621,16 +893,17 @@
     }
 
     if (step === "despedida") {
-      const phrase = senderInfo ? senderInfo[1] : "quem te ama";
+      const abracoPreview = getFarewellAbraco(senderInfo, isGroup, isAdult);
+      const longePreview = getFarewellLonge(senderInfo, isGroup, isAdult);
       quizCard.innerHTML = `
         ${renderHeaderHtml("Como o Papai Noel se despede?")}
         <div class="space-y-3">
           ${renderOptionBtn("🤗 Com um abraço", {
-            sub: `“Dá um abraço bem apertado ${formatAbracoTarget(senderInfo?.[1])}. O Papai Noel gosta muito de você!”`,
+            sub: `“${abracoPreview}”`,
             data: { despedida: "abraco" },
           })}
           ${renderOptionBtn("❤️ Mesmo de longe", {
-            sub: `“Saiba que, mesmo de longe, ${phrase} te ama muito e não para de pensar em você.”`,
+            sub: `“${longePreview}”`,
             data: { despedida: "longe" },
           })}
         </div>
@@ -645,12 +918,9 @@
 
     if (step === "orgulho") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml(
-          `Qual foi o maior motivo de orgulho que ${name} deu este ano?`,
-          "O Papai Noel vai elogiar."
-        )}
+        ${renderHeaderHtml(cfg.prideTitle(name), cfg.prideSubtitle)}
         <div class="grid grid-cols-2 gap-2">
-          ${PRIDE_REASONS.map((r) => renderOptionBtn(r, { data: { orgulho: r } })).join("")}
+          ${cfg.pride.map((r) => renderOptionBtn(r, { data: { orgulho: r } })).join("")}
         </div>
       `;
       quizCard.querySelectorAll("[data-orgulho]").forEach((btn) => {
@@ -663,15 +933,14 @@
 
     if (step === "combinado") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml(
-          `Que combinado o Papai Noel faz com ${name}?`,
-          "“Agora, uma coisa muito importante! No ano que vem…”"
-        )}
+        ${renderHeaderHtml(cfg.agreementTitle(name), cfg.agreementSubtitle)}
         <div class="space-y-2">
-          ${AGREEMENTS.map((ag) => {
-            const cap = ag.charAt(0).toUpperCase() + ag.slice(1);
-            return renderOptionBtn(cap, { data: { combinado: ag } });
-          }).join("")}
+          ${cfg.agreements
+            .map((ag) => {
+              const cap = ag.charAt(0).toUpperCase() + ag.slice(1);
+              return renderOptionBtn(cap, { data: { combinado: ag } });
+            })
+            .join("")}
         </div>
       `;
       quizCard.querySelectorAll("[data-combinado]").forEach((btn) => {
@@ -747,31 +1016,43 @@
 
   function renderSummaryStep() {
     const a = state.answers;
+    const cfg = getCfg();
+    const audienceKey = getAudienceKey();
     const name = getDisplayName();
-    const isGroup = a.publico === "grupo";
-    const senderInfo = SENDERS.find((s) => s[0] === a.remetente);
+    const isGroup = audienceKey === "grupo";
+    const isAdult = audienceKey === "adulto";
+    const senderInfo = findSenderInfo(a.remetente);
     const senderCap = senderInfo
       ? `${senderInfo[1].charAt(0).toUpperCase()}${senderInfo[1].slice(1)}`
       : "Alguém";
     const wroteVerb = senderInfo?.[2] === "p" ? "escreveram" : "escreveu";
-    const price = calculatePriceMT(a.publico ?? "crianca", isGroup ? a.qtd ?? 2 : undefined);
+    const price = calculatePriceMT(audienceKey, isGroup ? a.qtd ?? 2 : undefined);
     const priceText = formatMT(price);
 
-    const farewellHtml =
+    const farewellText =
       a.despedida === "longe"
-        ? `Saiba que, mesmo de longe, ${escapeHtml(senderInfo?.[1] || "quem te ama")} ${isGroup ? "ama vocês" : "te ama"} muito.`
-        : `Dá um abraço bem apertado ${escapeHtml(formatAbracoTarget(senderInfo?.[1]))}. O Papai Noel gosta muito de ${isGroup ? "vocês" : "você"}!`;
+        ? getFarewellLonge(senderInfo, isGroup, isAdult)
+        : getFarewellAbraco(senderInfo, isGroup, isAdult);
 
-    const ageLine =
-      a.idade !== undefined
-        ? `<p>“Você já está com ${a.idade === 0 ? "quase um aninho" : `${a.idade} anos`}! Como você cresceu!”</p>`
-        : "";
+    const ageScript = a.idade !== undefined ? cfg.ageScriptLine(a.idade) : "";
+    const ageLine = ageScript ? `<p>“${escapeHtml(ageScript)}”</p>` : "";
+
+    const prideDisplay = (a.orgulho || "").toLowerCase();
+    const prideLine = isAdult
+      ? `“Eu fiquei sabendo que você <b>${escapeHtml(prideDisplay)}</b>. Que orgulho!”`
+      : isGroup
+      ? `“Eu fiquei sabendo que vocês <b>${escapeHtml(prideDisplay)}</b>. Que orgulho!”`
+      : `“Eu fiquei sabendo: <b>${escapeHtml(prideDisplay)}</b>. Que orgulho!”`;
+
+    const agreementLine = `“${cfg.agreementScriptLine(a.combinado || "")}”`;
 
     const priceTitle = isGroup
-      ? `Para ${a.qtd} crianças, em um vídeo só`
-      : a.publico === "crianca"
-      ? "Para uma criança"
-      : "Para uma pessoa";
+      ? `Para ${a.qtd} pessoas, em um vídeo só`
+      : audienceKey === "adulto"
+      ? "Para um adulto"
+      : audienceKey === "adolescente"
+      ? "Para um adolescente"
+      : "Para uma criança";
 
     const isMpesa = state.payMethod === "mpesa";
     const methodLabel = isMpesa ? "M-Pesa" : "e-Mola";
@@ -813,10 +1094,10 @@
       <div class="space-y-3 rounded-2xl bg-card p-5 text-sm leading-relaxed shadow">
         <p>🎅 “Ho, ho, ho! Olá, <b>${escapeHtml(name)}</b>!”</p>
         ${ageLine}
-        <p>“${escapeHtml(senderCap)} me ${wroteVerb} contando muitas coisas sobre ${isGroup ? "vocês" : "você"}.”</p>
-        <p>“Eu fiquei sabendo: <b>${escapeHtml((a.orgulho || "").toLowerCase())}</b>. Que orgulho!”</p>
-        <p>“Agora, uma coisa muito importante! No ano que vem, ${isGroup ? "vocês vão" : "você vai"} <b>${escapeHtml(a.combinado || "")}</b>. Combinado?”</p>
-        <p>“${farewellHtml} Feliz Natal, <b>${escapeHtml(name)}</b>!”</p>
+        <p>“${escapeHtml(senderCap)} me ${wroteVerb} contando muitas coisas especiais sobre ${isGroup ? "vocês" : "você"}.”</p>
+        <p>${prideLine}</p>
+        <p>${agreementLine}</p>
+        <p>“${escapeHtml(farewellText)} Feliz Natal, <b>${escapeHtml(name)}</b>!”</p>
       </div>
 
       <div class="mt-5 rounded-2xl border-2 border-xmas bg-xmas/5 p-5 text-center">
@@ -943,7 +1224,6 @@
 
     sendBtn.addEventListener("click", () => {
       refreshWaHref();
-      // Let browser open WhatsApp link, then update view to confirmation reminder
       setTimeout(() => {
         state.proofSent = true;
         renderSummaryStep();
@@ -951,7 +1231,7 @@
     });
   }
 
-  // Hero video unmute interaction (matching original exactly)
+  // Hero video unmute interaction
   if (heroUnmuteBtn && heroVideo) {
     heroUnmuteBtn.addEventListener("click", () => {
       heroUnmuteBtn.classList.add("hidden");
@@ -978,7 +1258,6 @@
       return;
     }
     if (state.stepIndex > 0) {
-      // Skip 'montando' when navigating backward
       const steps = getSteps();
       state.stepIndex -= 1;
       if (steps[state.stepIndex] === "montando" && state.stepIndex > 0) {
