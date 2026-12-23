@@ -2,6 +2,7 @@
   "use strict";
 
   const PAYMENT_NUMBER = "870368811";
+  const ACCOUNT_HOLDER = "Marta Manuel Chirindza";
   const WHATSAPP_NUMBER_INTL = "258870368811";
 
   const PRICE_SINGLE = 300;
@@ -15,12 +16,12 @@
       nameSubtitle: "Digite o nome como ela é chamada em casa.",
       namePlaceholder: "Ex.: Alice, Mateus…",
       ageTitle: (name) => `Quantos anos ${name} vai ter neste Natal?`,
-      ageSubtitle: "O Papai Noel comenta como cresceu.",
+      ageSubtitle: "O Pai Natal comenta como cresceu.",
       senderTitle: "Em nome de quem o vídeo vai ser enviado?",
-      senderSubtitle: (name) => `O Papai Noel conta que essa pessoa escreveu para ele contando sobre ${name}.`,
+      senderSubtitle: (name) => `O Pai Natal conta que essa pessoa escreveu para ele contando sobre ${name}.`,
       prideTitle: (name) => `Qual foi o maior motivo de orgulho que ${name} deu este ano?`,
-      prideSubtitle: "O Papai Noel vai elogiar.",
-      agreementTitle: (name) => `Que combinado o Papai Noel faz com ${name}?`,
+      prideSubtitle: "O Pai Natal vai elogiar.",
+      agreementTitle: (name) => `Que combinado o Pai Natal faz com ${name}?`,
       agreementSubtitle: "“Agora, uma coisa muito importante! No ano que vem…”",
       senders: [
         ["Mamãe", "a sua mamãe", "f", "na sua mamãe"],
@@ -87,10 +88,10 @@
       ageTitle: (name) => `Quantos anos ${name} têm?`,
       ageSubtitle: "",
       senderTitle: "Em nome de quem o vídeo vai ser enviado?",
-      senderSubtitle: (name) => `O Papai Noel conta que essa pessoa escreveu falando com carinho sobre ${name}.`,
+      senderSubtitle: (name) => `O Pai Natal conta que essa pessoa escreveu falando com carinho sobre ${name}.`,
       prideTitle: (name) => `Qual foi o maior motivo de orgulho de ${name} este ano?`,
-      prideSubtitle: "O Papai Noel vai elogiar o grupo todo.",
-      agreementTitle: (name) => `Que combinado o Papai Noel faz com ${name}?`,
+      prideSubtitle: "O Pai Natal vai elogiar o grupo todo.",
+      agreementTitle: (name) => `Que combinado o Pai Natal faz com ${name}?`,
       agreementSubtitle: "“Agora, uma coisa muito importante! No ano que vem…”",
       groupNames: [
         "Querida família",
@@ -158,12 +159,12 @@
       nameSubtitle: "Digite o nome como ele(a) é chamado(a) em casa ou pelos amigos.",
       namePlaceholder: "Ex.: Tiago, Sara…",
       ageTitle: (name) => `Quantos anos ${name} faz neste Natal?`,
-      ageSubtitle: "O Papai Noel reconhece a nova fase e o amadurecimento.",
+      ageSubtitle: "O Pai Natal reconhece a nova fase e o amadurecimento.",
       senderTitle: "Em nome de quem o vídeo vai ser enviado?",
-      senderSubtitle: (name) => `O Papai Noel conta que essa pessoa escreveu falando sobre ${name}.`,
+      senderSubtitle: (name) => `O Pai Natal conta que essa pessoa escreveu falando sobre ${name}.`,
       prideTitle: (name) => `Qual foi a maior conquista de ${name} este ano?`,
-      prideSubtitle: "Escolha o motivo de orgulho que o Papai Noel vai elogiar.",
-      agreementTitle: (name) => `Que conselho ou combinado o Papai Noel deixa para ${name}?`,
+      prideSubtitle: "Escolha o motivo de orgulho que o Pai Natal vai elogiar.",
+      agreementTitle: (name) => `Que conselho ou combinado o Pai Natal deixa para ${name}?`,
       agreementSubtitle: "Uma mensagem marcante para o próximo ano.",
       senders: [
         ["Mamãe", "a sua mamãe", "f", "na sua mamãe"],
@@ -221,15 +222,15 @@
     adulto: {
       label: "Um adulto",
       nameTitle: "Qual é o nome da pessoa?",
-      nameSubtitle: "Digite o nome ou apelido como quer que o Papai Noel chame (ex.: Carlos, Mariana, Tia Rosa).",
+      nameSubtitle: "Digite o nome ou apelido como quer que o Pai Natal chame (ex.: Carlos, Mariana, Tia Rosa).",
       namePlaceholder: "Ex.: Carlos, Mariana…",
       ageTitle: (name) => `Qual é a idade de ${name}?`,
-      ageSubtitle: "O Papai Noel adapta o tom da mensagem para a idade real.",
+      ageSubtitle: "O Pai Natal adapta o tom da mensagem para a idade real.",
       senderTitle: "Quem está enviando esta homenagem?",
-      senderSubtitle: (name) => `O Papai Noel dirá que essa pessoa escreveu contando sobre ${name}.`,
+      senderSubtitle: (name) => `O Pai Natal dirá que essa pessoa escreveu contando sobre ${name}.`,
       prideTitle: (name) => `O que mais te orgulha em ${name} este ano?`,
-      prideSubtitle: "Escolha uma conquista ou qualidade real para o Papai Noel destacar.",
-      agreementTitle: (name) => `Que desejo ou desafio de ano novo o Papai Noel deixa para ${name}?`,
+      prideSubtitle: "Escolha uma conquista ou qualidade real para o Pai Natal destacar.",
+      agreementTitle: (name) => `Que desejo ou desafio de ano novo o Pai Natal deixa para ${name}?`,
       agreementSubtitle: "Um conselho leve, carinhoso e à altura de um adulto.",
       senders: [
         ["Esposo / Marido", "o seu marido", "m", "no seu marido"],
@@ -290,8 +291,8 @@
     termos: {
       title: "Termos de uso",
       body: `
-        <p>O <strong>Vídeo do Papai Noel</strong> é um serviço digital de entretenimento personalizado criado a partir das respostas fornecidas no quiz, utilizando inteligência artificial.</p>
-        <p><strong>Valores e pagamento:</strong> Os pagamentos são efectuados em Meticais (MT) via <strong>M-Pesa</strong> ou <strong>e-Mola</strong> para o número <strong>870368811</strong>. O envio do vídeo inicia após a confirmação do comprovativo no WhatsApp.</p>
+        <p>O <strong>Vídeo do Pai Natal</strong> é um serviço digital de entretenimento personalizado criado a partir das respostas fornecidas no quiz, utilizando inteligência artificial.</p>
+        <p><strong>Valores e pagamento:</strong> Os pagamentos são efectuados em Meticais (MT) via <strong>M-Pesa</strong> ou <strong>e-Mola</strong> para o número <strong>870368811</strong> (Titular: <strong>${ACCOUNT_HOLDER}</strong>). O envio do vídeo inicia após a confirmação do comprovativo no WhatsApp.</p>
         <p><strong>Entrega:</strong> O vídeo personalizado é enviado no WhatsApp informado no pedido em dois formatos (horizontal para TV e vertical para telemóvel).</p>
         <p><strong>Atendimento:</strong> Para dúvidas ou suporte, contacte o nosso WhatsApp oficial: <a href="https://wa.me/${WHATSAPP_NUMBER_INTL}" target="_blank" rel="noopener noreferrer" class="wa-inline-link">${PAYMENT_NUMBER}</a>.</p>
       `,
@@ -428,9 +429,9 @@
   function getFarewellAbraco(senderInfo, isGroup, isAdult) {
     const target = senderInfo ? senderInfo[3] : isGroup ? "em quem ama vocês" : "em quem te ama";
     if (isAdult) {
-      return `Mande um abraço bem forte ${target} por mim. O Papai Noel admira muito você!`;
+      return `Mande um abraço bem forte ${target} por mim. O Pai Natal admira muito você!`;
     }
-    return `Dá um abraço bem apertado ${target}. O Papai Noel gosta muito de ${isGroup ? "vocês" : "você"}!`;
+    return `Dá um abraço bem apertado ${target}. O Pai Natal gosta muito de ${isGroup ? "vocês" : "você"}!`;
   }
 
   function getFarewellLonge(senderInfo, isGroup, isAdult) {
@@ -460,11 +461,11 @@
         : "Uma criança";
 
     const lines = [
-      "Olá! Acabei de fazer o pagamento do *Vídeo personalizado do Papai Noel* e estou a enviar o *comprovativo*! 🎅",
+      "Olá! Acabei de fazer o pagamento do *Vídeo personalizado do Pai Natal* e estou a enviar o *comprovativo*! 🎅",
       "",
       `*Pagamento:* ${methodLabel}`,
       `*Valor:* ${price} MT`,
-      `*Número pago:* ${PAYMENT_NUMBER}`,
+      `*Número pago:* ${PAYMENT_NUMBER} (${ACCOUNT_HOLDER})`,
     ];
 
     if (state.txRef.trim()) {
@@ -635,7 +636,7 @@
 
     if (step === "publico") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Para quem é o vídeo do Papai Noel?", "O vídeo é totalmente adaptado para a idade e o perfil de quem vai receber.")}
+        ${renderHeaderHtml("Para quem é o vídeo do Pai Natal?", "O vídeo é totalmente adaptado para a idade e o perfil de quem vai receber.")}
         <div class="space-y-3">
           ${renderOptionBtn("👧 Uma criança", { sub: "Mensagem mágica e divertida (0 a 12 anos)", data: { publico: "crianca" } })}
           ${renderOptionBtn("👨‍👧‍👦 Irmãos, primos ou família", { sub: "Um vídeo especial para várias pessoas juntas", data: { publico: "grupo" } })}
@@ -675,7 +676,7 @@
       const moreCount = Number(state.moreQtdValue);
       const validMore = Number.isSafeInteger(moreCount) && moreCount >= 4 && moreCount <= 100;
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Quantas pessoas vão participar do vídeo?", "O Papai Noel fala com todas juntas.")}
+        ${renderHeaderHtml("Quantas pessoas vão participar do vídeo?", "O Pai Natal fala com todas juntas.")}
         <div class="space-y-3">
           ${renderOptionBtn("2 pessoas", { sub: "400 MT · Ele fala os dois nomes", data: { qtd: "2" } })}
           ${renderOptionBtn("3 pessoas", { sub: "500 MT · Ele fala os três nomes", data: { qtd: "3" } })}
@@ -755,7 +756,7 @@
         ${renderHeaderHtml(title, subtitle)}
         <div class="space-y-3">${inputsHtml}</div>
         <p id="names-preview" class="mt-3 text-sm font-semibold text-xmas ${allValid ? "" : "hidden"}">
-          Perfeito: o Papai Noel vai falar “${escapeHtml(getDisplayName())}”. Pode continuar.
+          Perfeito: o Pai Natal vai falar “${escapeHtml(getDisplayName())}”. Pode continuar.
         </p>
         ${renderContinueBtn("nomes-next-btn", !allValid)}
       `;
@@ -772,7 +773,7 @@
           const ok = state.answers.nomes.every((n) => n.trim().length >= 2);
           nextBtn.disabled = !ok;
           if (ok) {
-            previewEl.textContent = `Perfeito: o Papai Noel vai falar “${getDisplayName()}”. Pode continuar.`;
+            previewEl.textContent = `Perfeito: o Pai Natal vai falar “${getDisplayName()}”. Pode continuar.`;
             previewEl.classList.remove("hidden");
           } else {
             previewEl.classList.add("hidden");
@@ -800,7 +801,7 @@
 
     if (step === "grupoNome") {
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Como o Papai Noel chama o grupo?", "Ele usa uma saudação carinhosa para todo mundo junto.")}
+        ${renderHeaderHtml("Como o Pai Natal chama o grupo?", "Ele usa uma saudação carinhosa para todo mundo junto.")}
         <div class="space-y-3">
           ${AUDIENCE_DATA.grupo.groupNames.map((gn) => renderOptionBtn(gn, { data: { gruponome: gn } })).join("")}
         </div>
@@ -896,7 +897,7 @@
       const abracoPreview = getFarewellAbraco(senderInfo, isGroup, isAdult);
       const longePreview = getFarewellLonge(senderInfo, isGroup, isAdult);
       quizCard.innerHTML = `
-        ${renderHeaderHtml("Como o Papai Noel se despede?")}
+        ${renderHeaderHtml("Como o Pai Natal se despede?")}
         <div class="space-y-3">
           ${renderOptionBtn("🤗 Com um abraço", {
             sub: `“${abracoPreview}”`,
@@ -1089,7 +1090,7 @@
     }
 
     quizCard.innerHTML = `
-      ${renderHeaderHtml(`A mensagem de ${name} está pronta para produção!`, "Veja o que o Papai Noel vai dizer:")}
+      ${renderHeaderHtml(`A mensagem de ${name} está pronta para produção!`, "Veja o que o Pai Natal vai dizer:")}
 
       <div class="space-y-3 rounded-2xl bg-card p-5 text-sm leading-relaxed shadow">
         <p>🎅 “Ho, ho, ho! Olá, <b>${escapeHtml(name)}</b>!”</p>
@@ -1131,6 +1132,7 @@
             <div>
               <p class="text-[11px] font-bold uppercase text-muted-foreground">Número ${methodLabel}</p>
               <p class="text-xl font-black tracking-wide text-foreground">${PAYMENT_NUMBER}</p>
+              <p class="text-xs font-bold text-xmas-dark">Titular: ${ACCOUNT_HOLDER}</p>
             </div>
             <button id="copy-pay-num-btn" type="button" class="copy-pill-btn ${state.copiedNumber ? "is-copied" : ""}">
               ${state.copiedNumber ? "Copiado ✓" : "Copiar"}
@@ -1139,7 +1141,7 @@
 
           <ol class="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
             <li><strong>1.</strong> Marque <strong>${ussdCode}</strong> ou abra a app <strong>${methodLabel}</strong>.</li>
-            <li><strong>2.</strong> Transfira <strong>${priceText}</strong> para o número <strong>${PAYMENT_NUMBER}</strong>.</li>
+            <li><strong>2.</strong> Transfira <strong>${priceText}</strong> para o número <strong>${PAYMENT_NUMBER}</strong> (confirme o nome: <strong>${ACCOUNT_HOLDER}</strong>).</li>
             <li><strong>3.</strong> Tire print ou guarde o SMS de confirmação e clique no botão abaixo para enviar o <strong>comprovativo no WhatsApp</strong>.</li>
           </ol>
         </div>
